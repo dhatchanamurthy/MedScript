@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Placed! — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="payment-success-page">
+
+  <main class="payment-main">
+    <div class="payment-success-card">
+
+      <div class="success-animation">
+        <div class="success-circle">✓</div>
+      </div>
+
+      <h1 class="payment-title">Order Placed Successfully! 🎉</h1>
+      <p class="payment-subtitle">Your medicines are on their way!</p>
+
+      <div class="payment-details">
+        <div class="payment-detail-row">
+          <span class="detail-label">Order ID</span>
+          <span class="detail-value order-id"># {{ order.order_id }}</span>
+        </div>
+        <div class="payment-detail-row">
+          <span class="detail-label">Patient Name</span>
+          <span class="detail-value">{{ order.patient_name }}</span>
+        </div>
+        <div class="payment-detail-row">
+          <span class="detail-label">Phone</span>
+          <span class="detail-value">{{ order.phone }}</span>
+        </div>
+        <div class="payment-detail-row">
+          <span class="detail-label">Payment</span>
+          <span class="detail-value">{{ order.payment_method }}</span>
+        </div>
+        <div class="payment-detail-row">
+          <span class="detail-label">Address</span>
+          <span class="detail-value">{{ order.address }}</span>
+        </div>
+        <div class="payment-detail-row">
+          <span class="detail-label">Amount Paid</span>
+          <span class="detail-value amount">₹ 350.00 (Demo)</span>
+        </div>
+        <div class="payment-detail-row">
+          <span class="detail-label">Status</span>
+          <span class="detail-value status-badge">{{ order.status }}</span>
+        </div>
+      </div>
+
+      <div class="ordered-medicines">
+        <h3>💊 Medicines Ordered:</h3>
+        <ul>
+          {% for medicine in order.medicines %}
+          <li>{{ medicine }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="delivery-estimate">
+        <span class="delivery-icon">🚚</span>
+        <div>
+          <strong>Estimated Delivery</strong>
+          <p>Within 24–48 hours (Demo)</p>
+        </div>
+      </div>
+
+      <div class="demo-note-box">
+        🎓 <strong>College Demo:</strong> No real money charged. No real medicines ordered.
+      </div>
+
+      <div class="payment-actions">
+        <a href="/" class="btn btn-home">🏠 Back to Home</a>
+        <a href="/pharmacy" class="btn btn-pharmacy">🏪 View Pharmacy Dashboard</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 College Demo — MediQR Digital Prescription System</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Portal — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="doctor-page">
+
+  <header class="page-header">
+    <a href="/doctor_logout" class="back-link">🚪 Logout</a>
+    <div class="page-title">
+      <span class="page-icon">👨‍⚕️</span>
+      <h1>Doctor Portal</h1>
+    </div>
+    <p class="page-subtitle">Create a digital prescription. AI will suggest medicines automatically.</p>
+    <a href="/doctor_dashboard" class="btn btn-dashboard-link">📊 View Dashboard</a>
+  </header>
+
+  <main class="form-main">
+    <div class="form-card">
+      <div class="form-header">
+        <h2>🩺 New Prescription</h2>
+        <p>Fill in all fields. AI will suggest medicines when you enter diagnosis.</p>
+      </div>
+
+      <form action="/create_prescription" method="POST" class="prescription-form">
+
+        <div class="form-section">
+          <h3>👤 Doctor Information</h3>
+          <div class="form-group">
+            <label for="doctor_name">Doctor's Full Name *</label>
+            <input type="text" id="doctor_name" name="doctor_name"
+              placeholder="Dr. Rajesh Kumar" required />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>🏥 Patient Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patient_name">Patient's Full Name *</label>
+              <input type="text" id="patient_name" name="patient_name"
+                placeholder="Arun Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="patient_age">Patient's Age *</label>
+              <input type="number" id="patient_age" name="patient_age"
+                placeholder="35" min="1" max="120" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="diagnosis">Diagnosis / Condition *</label>
+            <input type="text" id="diagnosis" name="diagnosis"
+              placeholder="e.g. Viral Fever, Common Cold, Diabetes"
+              required autocomplete="off" />
+            <small class="field-hint">
+              💡 Try typing: Viral Fever, Common Cold, Diabetes, Hypertension, Cough, Headache
+            </small>
+          </div>
+
+          <!-- AI SUGGESTION BOX -->
+          <div class="ai-suggestion-box" id="aiSuggestionBox" style="display:none;">
+            <div class="ai-suggestion-header">
+              🤖 AI Medicine Suggestions
+              <span class="ai-badge">Smart Suggestion</span>
+            </div>
+            <div class="ai-suggestion-list" id="aiSuggestionList"></div>
+            <button type="button" class="btn btn-apply-suggestion" onclick="applySuggestion()">
+              ✅ Apply All Suggestions
+            </button>
+          </div>
+
+        </div>
+
+        <div class="form-section">
+          <h3>💊 Medicines Prescribed</h3>
+          <div class="form-group">
+            <label for="medicines">Medicine Names *</label>
+            <input type="text" id="medicines" name="medicines"
+              placeholder="Paracetamol 500mg, Cough Syrup, Vitamin C" required />
+            <small class="field-hint">💡 Separate multiple medicines with commas.</small>
+          </div>
+          <div class="form-group">
+            <label for="instructions">Instructions / Dosage *</label>
+            <textarea id="instructions" name="instructions" rows="4"
+              placeholder="1. Paracetamol — 1 tablet twice daily after food" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-generate">
+            🔲 Generate QR Code &amp; Prescription
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="sample-data-box">
+      <h3>📋 Sample Data (for demo)</h3>
+      <ul>
+        <li><strong>Doctor:</strong> Dr. Priya Nair</li>
+        <li><strong>Patient:</strong> Ravi Shankar, Age 42</li>
+        <li><strong>Diagnosis:</strong> Viral Fever</li>
+        <li><strong>Medicines:</strong> Will be auto-filled by AI</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 MedScript — College Demo Project</p>
+  </footer>
+
+  <script>
+    let suggestedMedicines = [];
+    let suggestedInstructions = "";
+
+    // Watch diagnosis field
+    const diagnosisInput = document.getElementById("diagnosis");
+    let typingTimer;
+
+    diagnosisInput.addEventListener("input", function() {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        fetchSuggestions(this.value);
+      }, 600);
+    });
+
+    async function fetchSuggestions(diagnosis) {
+      if (diagnosis.trim().length < 3) {
+        document.getElementById("aiSuggestionBox").style.display = "none";
+        return;
+      }
+
+      const response = await fetch("/get_suggestions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ diagnosis: diagnosis })
+      });
+
+      const data = await response.json();
+
+      if (data.found) {
+        suggestedMedicines = data.medicines;
+        suggestedInstructions = data.instructions;
+        showSuggestions(data.medicines);
+      } else {
+        document.getElementById("aiSuggestionBox").style.display = "none";
+      }
+    }
+
+    function showSuggestions(medicines) {
+      const box = document.getElementById("aiSuggestionBox");
+      const list = document.getElementById("aiSuggestionList");
+
+      list.innerHTML = medicines.map(med =>
+        `<div class="ai-med-item">💊 ${med}</div>`
+      ).join("");
+
+      box.style.display = "block";
+    }
+
+    function applySuggestion() {
+      document.getElementById("medicines").value = suggestedMedicines.join(", ");
+      document.getElementById("instructions").value = suggestedInstructions;
+
+      document.getElementById("aiSuggestionBox").style.display = "none";
+
+      showToast("✅ AI suggestions applied successfully!");
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast-notification";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+  </script>
+
+</body>
+</html>

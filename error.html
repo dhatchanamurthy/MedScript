@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="error-page">
+  <main class="error-main">
+    <div class="error-card">
+      <div class="error-icon">⚠️</div>
+      <h1>Something Went Wrong</h1>
+      <p class="error-message">{{ message }}</p>
+      <a href="/" class="btn btn-home">🏠 Go Back to Home</a>
+    </div>
+  </main>
+</body>
+</html>

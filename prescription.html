@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Prescription — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="prescription-page">
+
+  <header class="page-header rx-header">
+    <div class="rx-logo">🩺 MedScript</div>
+    <a href="/patient_logout" class="logout-link">🚪 Logout</a>
+    <p class="rx-subtitle">Your Digital Prescription</p>
+  </header>
+
+  <main class="rx-main">
+    <div class="rx-card">
+
+      <div class="rx-top">
+        <div class="rx-badge">Rx</div>
+        <div class="rx-header-info">
+          <h2>Medical Prescription</h2>
+          <p>ID: <strong>{{ prescription.id }}</strong></p>
+          <p>Date: <strong>{{ prescription.date }}</strong></p>
+        </div>
+      </div>
+
+      <div class="rx-section rx-doctor">
+        <h3>👨‍⚕️ Prescribed By</h3>
+        <p class="rx-doctor-name">{{ prescription.doctor_name }}</p>
+        <p class="rx-clinic">MediQR Clinic (Demo)</p>
+      </div>
+
+      <div class="rx-section rx-patient">
+        <h3>🏥 Patient Details</h3>
+        <div class="rx-detail-grid">
+          <div class="rx-detail">
+            <span class="rx-label">Name</span>
+            <span class="rx-value">{{ prescription.patient_name }}</span>
+          </div>
+          <div class="rx-detail">
+            <span class="rx-label">Age</span>
+            <span class="rx-value">{{ prescription.patient_age }} years</span>
+          </div>
+          <div class="rx-detail">
+            <span class="rx-label">Diagnosis</span>
+            <span class="rx-value">{{ prescription.diagnosis }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rx-section rx-medicines">
+        <h3>💊 Medicines Prescribed</h3>
+        <ul class="medicine-list">
+          {% for medicine in prescription.medicines %}
+          <li class="medicine-item">
+            <span class="med-bullet">💊</span>
+            <span class="med-name">{{ medicine }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="rx-section rx-instructions">
+        <h3>📋 Instructions &amp; Dosage</h3>
+        <div class="instructions-box">{{ prescription.instructions }}</div>
+      </div>
+
+      <div class="rx-disclaimer">
+        ⚠️ Demo prescription for educational purposes only. Always consult a real licensed doctor.
+      </div>
+
+      <div class="rx-actions">
+        <a href="/order/{{ prescription.id }}" class="btn btn-order-big">
+          🛒 Order Medicines Online →
+        </a>
+        <p class="order-note">Enter your address and make a demo payment. Medicines will be delivered to your home.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 College Demo — MediQR Digital Prescription System</p>
+  </footer>
+
+</body>
+</html>

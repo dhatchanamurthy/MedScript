@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedScript — Digital Prescription System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="home-page">
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">🩺</span>
+      <span class="logo-text">MedScript</span>
+    </div>
+    <p class="tagline">Digital Prescription · QR Code · Online Medicine Ordering</p>
+    <div class="demo-badge">🎓 College Demo Project — Not Real Medical Software</div>
+  </header>
+
+  <main class="home-main">
+    <div class="hero-text">
+      <h1>Smart Prescription,<br/>Delivered to You</h1>
+      <p class="hero-sub">
+        Doctors create digital prescriptions. Patients scan a QR code.
+        Medicines get ordered online. Pharmacy tracks everything.
+      </p>
+    </div>
+
+    <div class="role-cards">
+
+      <div class="role-card doctor-card">
+        <div class="card-icon">👨‍⚕️</div>
+        <h2>I am a Doctor</h2>
+        <p>Login and create a digital prescription for your patient instantly.</p>
+        <a href="/doctor_login" class="btn btn-doctor">Doctor Login →</a>
+      </div>
+
+      <div class="role-card patient-card">
+        <div class="card-icon">📱</div>
+        <h2>I am a Patient</h2>
+        <p>Login and scan the QR code to view your prescription and order medicines.</p>
+        <a href="/patient_login" class="btn btn-patient">Patient Login →</a>
+      </div>
+
+      <div class="role-card pharmacy-card">
+        <div class="card-icon">🏪</div>
+        <h2>I am Pharmacy Staff</h2>
+        <p>View all incoming medicine orders and manage delivery status.</p>
+        <a href="/pharmacy" class="btn btn-pharmacy">Open Dashboard →</a>
+      </div>
+
+    </div>
+
+    <section class="how-it-works">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-info">
+            <h3>Doctor Logs In</h3>
+            <p>Doctor logs in and creates a prescription.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <h3>QR Code Generated</h3>
+            <p>System creates a unique QR code automatically.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <h3>Patient Logs In</h3>
+            <p>Patient logs in and scans QR to view prescription.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-info">
+            <h3>Order &amp; Pay</h3>
+            <p>Patient orders medicines with dummy payment.</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-info">
+            <h3>Pharmacy Delivers</h3>
+            <p>Pharmacy sees order and processes delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scan-tip" id="scan-tip">
+      <h2>📱 How to Scan the QR Code</h2>
+      <div class="tip-cards">
+        <div class="tip-card"><strong>Android:</strong> Open Camera → Point at QR → Tap the link</div>
+        <div class="tip-card"><strong>iPhone:</strong> Open Camera → Point at QR → Tap the yellow banner</div>
+        <div class="tip-card"><strong>Any phone:</strong> Open Google Lens → Scan QR → Tap the link</div>
+      </div>
+      <p class="wifi-note">
+        ⚠️ <strong>For QR scanning:</strong> Your phone and computer must be on the <strong>same Wi-Fi network</strong>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 College Demo Project — MedScript Digital Prescription System</p>
+    <p>Built with Python Flask · For Educational Purposes Only</p>
+  </footer>
+
+</body>
+</html>

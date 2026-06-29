@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dashboard-page">
+
+  <header class="page-header dashboard-header">
+    <a href="/doctor_logout" class="back-link">🚪 Logout</a>
+    <div class="page-title">
+      <span class="page-icon">📊</span>
+      <h1>Doctor Analytics Dashboard</h1>
+    </div>
+    <p class="page-subtitle">Your prescription and patient statistics at a glance.</p>
+    <a href="/doctor" class="btn btn-new-rx">➕ New Prescription</a>
+  </header>
+
+  <main class="dashboard-main">
+
+    <!-- STATS CARDS -->
+    <div class="dashboard-stats">
+
+      <div class="dash-stat-card dash-stat-blue">
+        <div class="dash-stat-icon">📋</div>
+        <div class="dash-stat-info">
+          <div class="dash-stat-num">{{ total_prescriptions }}</div>
+          <div class="dash-stat-label">Total Prescriptions</div>
+        </div>
+      </div>
+
+      <div class="dash-stat-card dash-stat-green">
+        <div class="dash-stat-icon">🗓️</div>
+        <div class="dash-stat-info">
+          <div class="dash-stat-num">{{ todays_count }}</div>
+          <div class="dash-stat-label">Today's Patients</div>
+        </div>
+      </div>
+
+      <div class="dash-stat-card dash-stat-amber">
+        <div class="dash-stat-icon">🛒</div>
+        <div class="dash-stat-info">
+          <div class="dash-stat-num">{{ total_orders }}</div>
+          <div class="dash-stat-label">Orders Placed</div>
+        </div>
+      </div>
+
+      <div class="dash-stat-card dash-stat-teal">
+        <div class="dash-stat-icon">💊</div>
+        <div class="dash-stat-info">
+          <div class="dash-stat-num">{{ top_medicines | length }}</div>
+          <div class="dash-stat-label">Unique Medicines</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+      <!-- TOP MEDICINES CHART -->
+      <div class="dash-card">
+        <h2 class="dash-card-title">💊 Most Prescribed Medicines</h2>
+        {% if top_medicines %}
+        <div class="medicine-chart">
+          {% for medicine, count in top_medicines %}
+          <div class="chart-row">
+            <div class="chart-label">{{ medicine }}</div>
+            <div class="chart-bar-wrapper">
+              <div class="chart-bar"
+                style="width: {{ (count / max_med_count * 100) | int }}%">
+              </div>
+              <span class="chart-count">{{ count }}x</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="dash-empty">No prescriptions yet. Create your first prescription.</div>
+        {% endif %}
+      </div>
+
+      <!-- TOP DIAGNOSES -->
+      <div class="dash-card">
+        <h2 class="dash-card-title">🩺 Common Diagnoses</h2>
+        {% if top_diagnoses %}
+        <div class="diagnosis-list">
+          {% for diagnosis, count in top_diagnoses %}
+          <div class="diagnosis-item">
+            <div class="diagnosis-name">{{ diagnosis }}</div>
+            <div class="diagnosis-badge">{{ count }} case{{ 's' if count > 1 else '' }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="dash-empty">No diagnoses recorded yet.</div>
+        {% endif %}
+      </div>
+
+      <!-- RECENT PATIENTS -->
+      <div class="dash-card dash-card-full">
+        <h2 class="dash-card-title">👥 Recent Patients</h2>
+        {% if recent_prescriptions %}
+        <div class="recent-table">
+          <div class="recent-table-header">
+            <span>Patient Name</span>
+            <span>Age</span>
+            <span>Diagnosis</span>
+            <span>Doctor</span>
+            <span>Date</span>
+            <span>Action</span>
+          </div>
+          {% for p in recent_prescriptions %}
+          <div class="recent-table-row">
+            <span class="patient-name-cell">{{ p.patient_name }}</span>
+            <span>{{ p.patient_age }} yrs</span>
+            <span class="diagnosis-cell">{{ p.diagnosis }}</span>
+            <span>{{ p.doctor_name }}</span>
+            <span class="date-cell">{{ p.date }}</span>
+            <span>
+              <a href="/history/{{ p.patient_name }}" class="btn-small">📋 History</a>
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="dash-empty">
+          No patients yet.
+          <a href="/doctor" class="btn btn-doctor" style="margin-top:12px; display:inline-block;">
+            Create First Prescription →
+          </a>
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 MedScript — Doctor Analytics Dashboard</p>
+  </footer>
+
+</body>
+</html>

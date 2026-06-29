@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy Dashboard — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="pharmacy-page">
+
+  <header class="page-header pharmacy-header">
+    <a href="/" class="back-link">← Back to Home</a>
+    <div class="page-title">
+      <span class="page-icon">🏪</span>
+      <h1>Pharmacy Dashboard</h1>
+    </div>
+    <p class="page-subtitle">Manage all incoming medicine orders.</p>
+    <button onclick="location.reload()" class="btn btn-refresh">🔄 Refresh</button>
+  </header>
+
+  <main class="pharmacy-main">
+
+    <div class="pharmacy-stats">
+      <div class="stat-card">
+        <div class="stat-num">{{ orders | length }}</div>
+        <div class="stat-label">Total Orders</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">{{ orders | selectattr("status", "equalto", "Order Received") | list | length }}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">{{ orders | selectattr("status", "equalto", "Dispatched") | list | length }}</div>
+        <div class="stat-label">Dispatched</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">{{ orders | selectattr("status", "equalto", "Delivered") | list | length }}</div>
+        <div class="stat-label">Delivered</div>
+      </div>
+    </div>
+
+    {% if orders %}
+    <div class="orders-grid">
+      {% for order in orders %}
+      <div class="order-card" id="order-{{ order.order_id }}">
+
+        <div class="order-card-header">
+          <div class="order-id-badge"># {{ order.order_id }}</div>
+          <div class="order-time">{{ order.time }}</div>
+        </div>
+
+        <div class="order-card-body">
+          <div class="order-detail">
+            <span class="order-label">👤 Patient</span>
+            <span class="order-val">{{ order.patient_name }}</span>
+          </div>
+          <div class="order-detail">
+            <span class="order-label">📞 Phone</span>
+            <span class="order-val">{{ order.phone }}</span>
+          </div>
+          <div class="order-detail">
+            <span class="order-label">📍 Address</span>
+            <span class="order-val">{{ order.address }}</span>
+          </div>
+          <div class="order-detail">
+            <span class="order-label">💳 Payment</span>
+            <span class="order-val">{{ order.payment_method }}</span>
+          </div>
+
+          <div class="order-medicines">
+            <span class="order-label">💊 Medicines</span>
+            <ul class="pharmacy-med-list">
+              {% for medicine in order.medicines %}
+              <li>{{ medicine }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="order-status-row">
+            <span class="order-label">📦 Status</span>
+            <span class="status-pill" id="status-{{ order.order_id }}">{{ order.status }}</span>
+          </div>
+
+          <div class="status-update-btns">
+            <button onclick="updateStatus('{{ order.order_id }}', 'Order Received')" class="status-btn btn-received">📋 Received</button>
+            <button onclick="updateStatus('{{ order.order_id }}', 'Preparing')" class="status-btn btn-preparing">⚗️ Preparing</button>
+            <button onclick="updateStatus('{{ order.order_id }}', 'Dispatched')" class="status-btn btn-dispatched">🚚 Dispatched</button>
+            <button onclick="updateStatus('{{ order.order_id }}', 'Delivered')" class="status-btn btn-delivered">✅ Delivered</button>
+          </div>
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h2>No Orders Yet</h2>
+      <p>When patients order medicines, their orders will appear here.</p>
+      <a href="/doctor" class="btn btn-doctor">Go Create a Prescription →</a>
+    </div>
+    {% endif %}
+
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 College Demo — MediQR Pharmacy Dashboard</p>
+  </footer>
+
+  <script>
+    async function updateStatus(orderId, newStatus) {
+      const response = await fetch("/update_status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_id: orderId, status: newStatus })
+      });
+      const result = await response.json();
+      if (result.success) {
+        document.getElementById("status-" + orderId).textContent = newStatus;
+        showToast("Status updated: " + newStatus);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast-notification";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+  </script>
+
+</body>
+</html>

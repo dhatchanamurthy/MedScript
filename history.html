@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical History — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="history-page">
+
+  <header class="page-header history-header">
+    <a href="/doctor_dashboard" class="back-link">← Back to Dashboard</a>
+    <div class="page-title">
+      <span class="page-icon">📋</span>
+      <h1>Medical History</h1>
+    </div>
+    <p class="page-subtitle">Complete prescription history for {{ patient_name }}</p>
+  </header>
+
+  <main class="history-main">
+
+    <!-- PATIENT SUMMARY -->
+    <div class="history-summary-card">
+      <div class="history-patient-icon">🧑‍💼</div>
+      <div class="history-patient-info">
+        <h2>{{ patient_name }}</h2>
+        <p>Total Visits: <strong>{{ total }}</strong></p>
+        {% if patient_prescriptions %}
+        <p>First Visit: <strong>{{ patient_prescriptions[-1].date }}</strong></p>
+        <p>Last Visit: <strong>{{ patient_prescriptions[0].date }}</strong></p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if patient_prescriptions %}
+
+    <!-- TIMELINE OF PRESCRIPTIONS -->
+    <div class="history-timeline">
+      {% for p in patient_prescriptions %}
+      <div class="history-item">
+
+        <div class="history-timeline-dot"></div>
+
+        <div class="history-card">
+          <div class="history-card-header">
+            <div class="history-date">📅 {{ p.date }}</div>
+            <div class="history-rx-id">Rx ID: {{ p.id }}</div>
+          </div>
+
+          <div class="history-card-body">
+
+            <div class="history-detail-row">
+              <span class="history-label">👨‍⚕️ Doctor</span>
+              <span class="history-value">{{ p.doctor_name }}</span>
+            </div>
+
+            <div class="history-detail-row">
+              <span class="history-label">🩺 Diagnosis</span>
+              <span class="history-value diagnosis-tag">{{ p.diagnosis }}</span>
+            </div>
+
+            <div class="history-medicines-section">
+              <span class="history-label">💊 Medicines</span>
+              <div class="history-medicines-list">
+                {% for medicine in p.medicines %}
+                <span class="history-med-tag">{{ medicine }}</span>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="history-detail-row">
+              <span class="history-label">📋 Instructions</span>
+              <span class="history-value">{{ p.instructions }}</span>
+            </div>
+
+          </div>
+
+          <div class="history-card-footer">
+            <a href="/prescription/{{ p.id }}" class="btn-small btn-small-blue">
+              👁️ View Full Prescription
+            </a>
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h2>No History Found</h2>
+      <p>No prescriptions found for {{ patient_name }}.</p>
+      <a href="/doctor" class="btn btn-doctor">Create Prescription →</a>
+    </div>
+    {% endif %}
+
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 MedScript — Patient Medical History</p>
+  </footer>
+
+</body>
+</html>

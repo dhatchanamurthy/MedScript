@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescription Created — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="success-page">
+
+  <header class="page-header success-header">
+    <a href="/" class="back-link">← Back to Home</a>
+    <div class="success-badge">✅ Prescription Created Successfully!</div>
+  </header>
+
+  <main class="success-main">
+    <div class="success-card">
+
+      <div class="success-top">
+        <h2>Prescription for <span class="highlight">{{ patient_name }}</span></h2>
+        <p class="prescription-id">Prescription ID: <strong>{{ prescription_id }}</strong></p>
+      </div>
+
+      <div class="qr-section">
+        <h3>🔲 Scan this QR Code</h3>
+        <div class="qr-wrapper">
+          <img
+            src="{{ url_for('static', filename='qrcodes/' + qr_filename) }}"
+            alt="Prescription QR Code"
+            class="qr-image"
+          />
+        </div>
+        <p class="qr-instruction">📱 Patient scans this QR code to view the prescription and order medicines.</p>
+        <p class="qr-url">Or open directly: <a href="{{ prescription_url }}" target="_blank">{{ prescription_url }}</a></p>
+      </div>
+
+      <div class="success-actions">
+        <button onclick="window.print()" class="btn btn-print">🖨️ Print QR Code</button>
+        <a href="{{ prescription_url }}" target="_blank" class="btn btn-view">👁️ View Prescription</a>
+        <a href="/doctor" class="btn btn-new">➕ New Prescription</a>
+        <a href="/" class="btn btn-home">🏠 Home</a>
+      </div>
+
+    </div>
+
+    <div class="doctor-instructions">
+      <h3>📋 Instructions for Doctor</h3>
+      <ol>
+        <li>Print this page or take a screenshot of the QR code.</li>
+        <li>Give the QR code to your patient.</li>
+        <li>Patient scans with phone camera to view prescription.</li>
+        <li>Patient can order medicines directly from the prescription page.</li>
+        <li>Pharmacy dashboard will show the new order automatically.</li>
+      </ol>
+      <div class="wifi-reminder">
+        ⚠️ <strong>Demo Note:</strong> For phone QR scanning, your phone must be on the same Wi-Fi as your computer.
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 College Demo Project — For Educational Purposes Only</p>
+  </footer>
+
+</body>
+</html>

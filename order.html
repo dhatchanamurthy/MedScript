@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Medicines — MedScript</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="order-page">
+
+  <header class="page-header order-header">
+    <a href="/prescription/{{ prescription.id }}" class="back-link">← Back to Prescription</a>
+    <div class="page-title">
+      <span class="page-icon">🛒</span>
+      <h1>Order Medicines</h1>
+    </div>
+    <p class="page-subtitle">Order prescribed medicines to your doorstep.</p>
+  </header>
+
+  <main class="order-main">
+
+    <div class="order-medicines-card">
+      <h2>💊 Medicines in Your Order</h2>
+      <p class="patient-order-name">For: <strong>{{ prescription.patient_name }}</strong></p>
+      <ul class="order-medicine-list">
+        {% for medicine in prescription.medicines %}
+        <li class="order-med-item"><span class="check-icon">✅</span> {{ medicine }}</li>
+        {% endfor %}
+      </ul>
+      <div class="order-note-box">📋 All medicines from your prescription are included.</div>
+    </div>
+
+    <div class="order-form-card">
+      <h2>📦 Delivery Details</h2>
+
+      <form action="/place_order" method="POST" class="order-form">
+
+        <input type="hidden" name="prescription_id" value="{{ prescription.id }}" />
+
+        <div class="form-section">
+          <h3>👤 Your Details</h3>
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" value="{{ prescription.patient_name }}" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Mobile Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="9876543210" required />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>🏠 Delivery Address</h3>
+          <div class="form-group">
+            <label for="address">Full Address *</label>
+            <textarea id="address" name="address" rows="3"
+              placeholder="House No, Street, Area, City, State - PIN Code" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-section payment-section">
+          <h3>💳 Payment Method (Demo)</h3>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment_method" value="UPI" checked />
+              <span class="payment-label"><span class="pay-icon">📱</span><span>UPI / Google Pay / PhonePe</span></span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment_method" value="Card" />
+              <span class="payment-label"><span class="pay-icon">💳</span><span>Credit / Debit Card</span></span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment_method" value="COD" />
+              <span class="payment-label"><span class="pay-icon">💵</span><span>Cash on Delivery</span></span>
+            </label>
+          </div>
+          <div class="dummy-payment-note">🎓 Demo Project: No real payment is processed.</div>
+        </div>
+
+        <div class="form-section order-summary">
+          <h3>🧾 Order Summary</h3>
+          <div class="summary-row"><span>Medicines</span><span>₹ 350.00 (demo)</span></div>
+          <div class="summary-row"><span>Delivery</span><span>₹ 0.00 (free)</span></div>
+          <div class="summary-row total-row">
+            <span><strong>Total</strong></span>
+            <span><strong>₹ 350.00</strong></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-place-order">✅ Place Order &amp; Pay ₹350 (Demo)</button>
+        </div>
+
+      </form>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>🎓 College Demo — No real payments or medicine sales</p>
+  </footer>
+
+</body>
+</html>
